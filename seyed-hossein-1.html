@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Seyed Hassan Hosseini | International Finance Advisory</title>
+
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+@font-face{
+  font-family:"IRANSans";
+  src:url("https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Regular.woff2") format("woff2");
+  font-weight:400;font-style:normal;
+}
+@font-face{
+  font-family:"IRANSans";
+  src:url("https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Medium.woff2") format("woff2");
+  font-weight:500;font-style:normal;
+}
+@font-face{
+  font-family:"IRANSans";
+  src:url("https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Bold.woff2") format("woff2");
+  font-weight:700;font-style:normal;
+}
+@font-face{
+  font-family:"IRANSans";
+  src:url("https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-ExtraBold.woff2") format("woff2");
+  font-weight:800;font-style:normal;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0D0D0D;
+  --parchment:#F8F5EF;
+  --gold:#B8962E;
+  --gold2:#D4AF5A;
+  --gold-pale:#F0E8D0;
+  --smoke:#6B6560;
+  --rule:rgba(184,150,46,0.25);
+  --white:#FFFFFF;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter','IRANSans',sans-serif;
+  font-family:'IRANSans','Inter',sans-serif;
+  background:var(--parchment);
+  color:var(--ink);
+  overflow-x:hidden;
+}
+
+/* ── LANG SWITCHER ── */
+.lang-bar{
+  position:fixed;top:0;right:0;left:0;z-index:200;
+  display:flex;justify-content:flex-end;align-items:center;
+  padding:.5rem 5vw;
+  background:var(--ink);
+  gap:1.5rem;
+}
+body.fa h1, body.fa h2, body.fa h3, body.fa h4{font-family:'IRANSans',sans-serif !important;letter-spacing:0 !important;font-weight:700;}
+body.fa .eyebrow, body.fa .section-label, body.fa .nav-links a, body.fa .btn-primary, body.fa .btn-ghost, body.fa .nav-cta{font-family:'IRANSans',sans-serif;letter-spacing:0;}
+body.fa p, body.fa li, body.fa span, body.fa div{font-family:'IRANSans',sans-serif;}
+body.fa .body-text{font-weight:400;line-height:2;}
+body.fa .hero-desc{font-weight:400;}
+body.fa .cred-label{font-family:'IRANSans',sans-serif;}
+body.fa .logo-mark{font-family:'IRANSans',sans-serif;}
+.lang-btn{
+  background:none;border:none;cursor:pointer;
+  font-family:'IRANSans','Inter',sans-serif;
+  font-size:.7rem;letter-spacing:.14em;font-weight:500;
+  color:rgba(255,255,255,.45);
+  text-transform:uppercase;transition:color .2s;
+  padding:.2rem 0;
+  border-bottom:1px solid transparent;
+}
+.lang-btn.active,.lang-btn:hover{color:var(--gold2);border-color:var(--gold2)}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:32px;right:0;left:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 5vw;height:70px;
+  background:rgba(248,245,239,.96);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--rule);
+  transition:background .3s;
+}
+.logo-mark{
+  font-family:'Playfair Display',serif;
+  font-size:1.4rem;font-weight:300;letter-spacing:.08em;
+  color:var(--ink);text-decoration:none;
+}
+.logo-mark span{color:var(--gold)}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{
+  font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;
+  font-weight:500;color:var(--smoke);text-decoration:none;
+  transition:color .2s;
+}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{
+  font-family:'IRANSans','Inter',sans-serif;
+  font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;
+  padding:.6rem 1.6rem;
+  border:1px solid var(--gold);
+  color:var(--gold);background:transparent;
+  cursor:pointer;text-decoration:none;
+  transition:background .2s,color .2s;
+}
+.nav-cta:hover{background:var(--gold);color:var(--white)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:.3rem}
+.hamburger span{width:22px;height:1px;background:var(--ink);display:block;transition:.3s}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;
+  display:grid;grid-template-columns:1fr 1fr;
+  padding-top:102px;
+  position:relative;overflow:hidden;
+}
+.hero-left{
+  padding:8vw 5vw 6vw 5vw;
+  display:flex;flex-direction:column;justify-content:center;
+  background:var(--parchment);
+  position:relative;z-index:2;
+}
+.hero-right{
+  position:relative;overflow:hidden;
+}
+.hero-right img{
+  width:100%;height:100%;object-fit:cover;
+  filter:grayscale(20%) contrast(1.05);
+}
+.hero-right::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to right, var(--parchment) 0%, transparent 18%);
+}
+.eyebrow{
+  font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--gold);font-weight:600;margin-bottom:1.8rem;
+  display:flex;align-items:center;gap:.8rem;
+}
+.eyebrow::before{content:'';width:28px;height:1px;background:var(--gold)}
+h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.8rem,5vw,4.4rem);
+  font-weight:300;line-height:1.12;letter-spacing:-.01em;
+  margin-bottom:1.6rem;color:var(--ink);
+}
+h1 em{color:var(--gold);font-style:italic}
+.hero-rule{width:48px;height:1px;background:var(--gold);margin:1.8rem 0}
+.hero-desc{
+  font-size:.88rem;line-height:1.85;color:var(--smoke);
+  max-width:440px;margin-bottom:2.8rem;font-weight:300;
+}
+.btn-primary{
+  display:inline-block;
+  font-family:'IRANSans','Inter',sans-serif;
+  font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;
+  padding:.85rem 2.2rem;
+  background:var(--gold);color:var(--white);
+  text-decoration:none;border:none;cursor:pointer;
+  transition:background .2s,transform .15s;
+}
+.btn-primary:hover{background:#9E7E22;transform:translateY(-2px)}
+.btn-ghost{
+  display:inline-block;
+  font-family:'IRANSans','Inter',sans-serif;
+  font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;
+  padding:.85rem 2rem;
+  border:1px solid var(--smoke);color:var(--smoke);
+  text-decoration:none;cursor:pointer;
+  transition:border-color .2s,color .2s;
+}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.btn-row{display:flex;gap:1rem;flex-wrap:wrap}
+
+/* ── CREDENTIALS BAR ── */
+.cred-bar{
+  background:var(--ink);color:var(--white);
+  padding:1.6rem 5vw;
+  display:flex;justify-content:center;gap:4rem;flex-wrap:wrap;
+  align-items:center;
+}
+.cred-item{text-align:center}
+.cred-num{
+  font-family:'Playfair Display',serif;
+  font-size:2rem;font-weight:300;color:var(--gold2);line-height:1;
+}
+.cred-label{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-top:.35rem}
+.cred-sep{width:1px;height:40px;background:rgba(255,255,255,.1)}
+
+/* ── ABOUT ── */
+.about{
+  display:grid;grid-template-columns:1fr 1fr;gap:0;
+  min-height:85vh;
+}
+.about-img{position:relative;overflow:hidden;min-height:520px}
+.about-img img{width:100%;height:100%;object-fit:cover}
+.about-img .img-caption{
+  position:absolute;bottom:2rem;left:2rem;
+  font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;
+  color:rgba(255,255,255,.6);
+  background:rgba(13,13,13,.5);padding:.5rem .9rem;
+  backdrop-filter:blur(6px);
+}
+.about-content{
+  padding:6vw 5vw;
+  background:var(--white);
+  display:flex;flex-direction:column;justify-content:center;
+}
+.section-label{
+  font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--gold);font-weight:600;margin-bottom:1.4rem;
+}
+h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,3.5vw,3rem);
+  font-weight:300;line-height:1.2;margin-bottom:1.4rem;
+}
+.gold-rule{width:36px;height:1px;background:var(--gold);margin:1.6rem 0}
+.body-text{font-size:.88rem;line-height:1.9;color:var(--smoke);font-weight:300;margin-bottom:1rem}
+
+/* ── EXPERTISE ── */
+.expertise{padding:90px 5vw;background:var(--parchment)}
+.expertise-inner{max-width:1160px;margin:0 auto}
+.expertise-header{display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-bottom:4rem;align-items:end}
+.cards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.exp-card{
+  border:1px solid var(--rule);
+  padding:2.4rem 2rem;
+  background:var(--white);
+  transition:border-color .3s,transform .3s;
+  position:relative;overflow:hidden;
+}
+.exp-card::before{
+  content:'';position:absolute;top:0;right:0;left:0;height:2px;
+  background:var(--gold);transform:scaleX(0);transition:transform .3s;
+}
+.exp-card:hover::before{transform:scaleX(1)}
+.exp-card:hover{transform:translateY(-4px);border-color:rgba(184,150,46,.5)}
+.card-icon{
+  font-size:1.4rem;margin-bottom:1.4rem;
+  width:44px;height:44px;
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--rule);
+}
+.exp-card h3{
+  font-family:'Playfair Display',serif;
+  font-size:1.2rem;font-weight:500;margin-bottom:.7rem;color:var(--ink);
+}
+.exp-card p{font-size:.8rem;line-height:1.8;color:var(--smoke);font-weight:300}
+
+/* ── SECTORS ── */
+.sectors{
+  display:grid;grid-template-columns:1fr 1fr;
+  background:var(--ink);color:var(--white);
+  min-height:70vh;
+}
+.sector-img{position:relative;overflow:hidden}
+.sector-img img{width:100%;height:100%;object-fit:cover;opacity:.5}
+.sector-img-overlay{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:3rem;
+}
+.sector-title{
+  font-family:'Playfair Display',serif;
+  font-size:2.6rem;font-weight:300;color:var(--white);line-height:1.1;
+  margin-bottom:.8rem;
+}
+.sector-sub{font-size:.78rem;color:rgba(255,255,255,.6);line-height:1.7;font-weight:300}
+.sectors-content{padding:5vw;display:flex;flex-direction:column;justify-content:center}
+.sector-list{list-style:none;display:flex;flex-direction:column;gap:1.4rem;margin-top:2rem}
+.sector-list li{
+  display:flex;gap:1.2rem;align-items:flex-start;
+  padding-bottom:1.4rem;
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.sector-list li:last-child{border-bottom:none;padding-bottom:0}
+.s-mark{color:var(--gold);font-size:.8rem;margin-top:.15rem;flex-shrink:0}
+.s-title{font-size:.88rem;font-weight:500;margin-bottom:.3rem}
+.s-desc{font-size:.78rem;color:rgba(255,255,255,.5);line-height:1.7;font-weight:300}
+
+/* ── PROCESS ── */
+.process{padding:90px 5vw;background:var(--white)}
+.process-inner{max-width:1000px;margin:0 auto;text-align:center}
+.process-steps{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:2rem;margin-top:3.5rem;text-align:right;position:relative;
+}
+.process-steps::before{
+  content:'';position:absolute;
+  top:22px;right:12%;left:12%;height:1px;
+  background:var(--rule);z-index:0;
+}
+.p-step{position:relative;z-index:1}
+.p-num{
+  width:44px;height:44px;
+  border:1px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;
+  font-size:1.1rem;font-weight:500;color:var(--gold);
+  background:var(--white);margin-bottom:1.2rem;
+}
+.p-step h4{font-size:.85rem;font-weight:600;margin-bottom:.5rem}
+.p-step p{font-size:.78rem;color:var(--smoke);line-height:1.75;font-weight:300}
+
+/* ── TESTIMONIAL ── */
+.testimonial{
+  padding:90px 5vw;
+  background:var(--parchment);
+  text-align:center;
+}
+.quote-mark{
+  font-family:'Playfair Display',serif;
+  font-size:5rem;color:var(--gold);line-height:.5;
+  margin-bottom:1.5rem;opacity:.4;
+}
+.quote-text{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.3rem,2.5vw,2rem);
+  font-weight:300;font-style:italic;
+  line-height:1.55;max-width:780px;margin:0 auto 2rem;
+  color:var(--ink);
+}
+.quote-attr{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--smoke)}
+.quote-attr span{color:var(--gold)}
+
+/* ── CTA ── */
+.cta-section{
+  padding:90px 5vw;
+  background:var(--ink);color:var(--white);
+  text-align:center;
+}
+.cta-section h2{color:var(--white)}
+.cta-section h2 em{color:var(--gold);font-style:italic}
+.cta-sub{font-size:.85rem;color:rgba(255,255,255,.5);max-width:480px;margin:1rem auto 2.5rem;line-height:1.8;font-weight:300}
+
+/* ── FOOTER ── */
+footer{
+  padding:3rem 5vw;background:var(--ink);
+  border-top:1px solid rgba(255,255,255,.06);
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.2rem;
+}
+footer p{font-size:.7rem;color:rgba(255,255,255,.3);letter-spacing:.05em}
+.footer-links{display:flex;gap:2rem}
+.footer-links a{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3);text-decoration:none;transition:color .2s}
+.footer-links a:hover{color:var(--gold)}
+
+/* ── FADE IN ── */
+.fi{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.fi.vis{opacity:1;transform:none}
+
+/* ── RTL/LTR switching ── */
+body.en{direction:ltr;font-family:'Inter',sans-serif}
+body.zh{direction:ltr;font-family:'Inter',sans-serif}
+body.fa{direction:rtl;font-family:'IRANSans',sans-serif;font-optical-sizing:auto}
+[data-fa],[data-en],[data-zh]{display:none}
+body.fa [data-fa]{display:revert}
+body.en [data-en]{display:revert}
+body.zh [data-zh]{display:revert}
+
+/* mobile */
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .hero-right{height:340px}
+  .about{grid-template-columns:1fr}
+  .about-img{min-height:320px}
+  .cards-grid{grid-template-columns:1fr 1fr}
+  .sectors{grid-template-columns:1fr}
+  .process-steps{grid-template-columns:1fr 1fr}
+  .process-steps::before{display:none}
+  .expertise-header{grid-template-columns:1fr;gap:2rem}
+  .cred-bar{gap:2rem}
+  .cred-sep{display:none}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .nav-links.open{
+    display:flex;flex-direction:column;
+    position:fixed;top:102px;right:0;left:0;
+    background:var(--parchment);padding:2rem 5vw;
+    border-bottom:1px solid var(--rule);gap:1.5rem;
+  }
+}
+@media(max-width:560px){
+  .cards-grid{grid-template-columns:1fr}
+  .process-steps{grid-template-columns:1fr}
+  .cred-bar{gap:1.2rem}
+  h1{font-size:2.3rem}
+}
+/* ── FA FONT OVERRIDE (nuclear) ── */
+body.fa, body.fa *{
+  font-family:"IRANSans",sans-serif !important;
+  letter-spacing:0 !important;
+}
+body.fa h1{font-size:clamp(2.4rem,5vw,4rem);font-weight:800;line-height:1.3}
+body.fa h2{font-size:clamp(1.6rem,3vw,2.6rem);font-weight:700;line-height:1.4}
+body.fa h3{font-weight:700}
+body.fa .eyebrow{font-weight:600;font-size:.75rem}
+body.fa .hero-desc,body.fa .body-text,body.fa .section-desc{font-weight:400;line-height:2}
+body.fa .btn-primary,body.fa .btn-ghost,body.fa .nav-cta,body.fa .lang-btn{font-weight:600}
+body.fa .cred-num{font-weight:800;font-size:2.2rem}
+body.en *{font-family:"Inter","Playfair Display",sans-serif}
+body.en h1,body.en h2,body.en .quote-text,body.en .sector-title{font-family:"Playfair Display",serif !important}
+body.zh *{font-family:"Inter",sans-serif}
+</style>
+</head>
+<body class="fa">
+
+<!-- LANG BAR -->
+<div class="lang-bar">
+  <button class="lang-btn active" onclick="setLang('fa')">فارسی</button>
+  <button class="lang-btn" onclick="setLang('en')">English</button>
+  <button class="lang-btn" onclick="setLang('zh')">中文</button>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo-mark">SH<span>.</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about" data-fa>درباره</a><a href="#about" data-en>About</a><a href="#about" data-zh>关于</a></li>
+    <li><a href="#expertise" data-fa>تخصص‌ها</a><a href="#expertise" data-en>Expertise</a><a href="#expertise" data-zh>专长</a></li>
+    <li><a href="#sectors" data-fa>بخش‌ها</a><a href="#sectors" data-en>Sectors</a><a href="#sectors" data-zh>行业</a></li>
+    <li><a href="#process" data-fa>فرآیند</a><a href="#process" data-en>Process</a><a href="#process" data-zh>流程</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">
+    <span data-fa>تماس</span>
+    <span data-en>Contact</span>
+    <span data-zh>联系</span>
+  </a>
+  <button class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left fi">
+    <p class="eyebrow">
+      <span data-fa>مشاوره مالی بین‌المللی</span>
+      <span data-en>International Finance Advisory</span>
+      <span data-zh>国际金融顾问</span>
+    </p>
+    <h1>
+      <span data-fa>سید حسن حسینی<br/><em>متخصص تأمین مالی</em><br/>در سطح جهانی</span>
+      <span data-en>Seyed Hassan Hosseini<br/><em>Expert in Finance</em><br/>at Global Scale</span>
+      <span data-zh>赛义德·哈桑·侯赛尼<br/><em>国际金融专家</em><br/>全球视野</span>
+    </h1>
+    <div class="hero-rule"></div>
+    <p class="hero-desc">
+      <span data-fa>با بیش از دو دهه تجربه در تأمین مالی پروژه‌های نفتی، مسکن و زیرساخت، سید حسن حسینی راه‌حل‌های ساختاریافته‌ای ارائه می‌دهد که سرمایه‌گذاران بین‌المللی را به فرصت‌های درخشان متصل می‌سازد.</span>
+      <span data-en>With over two decades of experience in oil, real estate and infrastructure project finance, Seyed Hassan Hosseini delivers structured solutions that connect international capital to exceptional opportunities.</span>
+      <span data-zh>凭借二十余年在石油、房地产和基础设施项目融资领域的经验，赛义德·哈桑·侯赛尼提供结构化解决方案，将国际资本与卓越机遇紧密相连。</span>
+    </p>
+    <div class="btn-row">
+      <a href="#contact" class="btn-primary">
+        <span data-fa>مشاوره رایگان</span>
+        <span data-en>Free Consultation</span>
+        <span data-zh>免费咨询</span>
+      </a>
+      <a href="#about" class="btn-ghost">
+        <span data-fa>بیشتر بدانید</span>
+        <span data-en>Learn More</span>
+        <span data-zh>了解更多</span>
+      </a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <!-- Professional finance/business academic image from Unsplash (free) -->
+    <img src="https://images.unsplash.com/photo-1560179707-f14e90ef3623?w=900&q=80&fit=crop" alt="Finance Advisory"/>
+  </div>
+</section>
+
+<!-- CREDENTIALS BAR -->
+<div class="cred-bar">
+  <div class="cred-item">
+    <div class="cred-num">$4.8B+</div>
+    <div class="cred-label">
+      <span data-fa>سرمایه جذب‌شده</span>
+      <span data-en>Capital Arranged</span>
+      <span data-zh>融资总额</span>
+    </div>
+  </div>
+  <div class="cred-sep"></div>
+  <div class="cred-item">
+    <div class="cred-num">22+</div>
+    <div class="cred-label">
+      <span data-fa>سال تجربه</span>
+      <span data-en>Years Experience</span>
+      <span data-zh>年经验</span>
+    </div>
+  </div>
+  <div class="cred-sep"></div>
+  <div class="cred-item">
+    <div class="cred-num">38</div>
+    <div class="cred-label">
+      <span data-fa>کشور فعال</span>
+      <span data-en>Countries Active</span>
+      <span data-zh>活跃国家</span>
+    </div>
+  </div>
+  <div class="cred-sep"></div>
+  <div class="cred-item">
+    <div class="cred-num">500+</div>
+    <div class="cred-label">
+      <span data-fa>پروژه موفق</span>
+      <span data-en>Deals Closed</span>
+      <span data-zh>成功项目</span>
+    </div>
+  </div>
+  <div class="cred-sep"></div>
+  <div class="cred-item">
+    <div class="cred-num">97%</div>
+    <div class="cred-label">
+      <span data-fa>نرخ موفقیت</span>
+      <span data-en>Success Rate</span>
+      <span data-zh>成功率</span>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="about">
+  <div class="about-img">
+    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&q=80&fit=crop" alt="International Finance"/>
+    <div class="img-caption">
+      <span data-fa>مشاوره مالی بین‌المللی</span>
+      <span data-en>International Finance Advisory</span>
+      <span data-zh>国际金融顾问</span>
+    </div>
+  </div>
+  <div class="about-content fi">
+    <p class="section-label">
+      <span data-fa>درباره سید حسن حسینی</span>
+      <span data-en>About Seyed Hassan Hosseini</span>
+      <span data-zh>关于赛义德·哈桑·侯赛尼</span>
+    </p>
+    <h2>
+      <span data-fa>دو دهه تخصص در<br/>قلب بازارهای مالی</span>
+      <span data-en>Two Decades at the<br/>Heart of Capital Markets</span>
+      <span data-zh>二十年深耕<br/>资本市场核心</span>
+    </h2>
+    <div class="gold-rule"></div>
+    <p class="body-text">
+      <span data-fa>سید حسن حسینی یکی از برجسته‌ترین متخصصان حوزه تأمین مالی بین‌المللی و داخلی است. مسیر حرفه‌ای او از همکاری با بانک‌های نهادی اروپا آغاز شد و امروز در رأس شبکه‌ای گسترده از سرمایه‌گذاران خصوصی، صندوق‌های ثروت ملی و موسسات اعتباری بین‌المللی قرار دارد.</span>
+      <span data-en>Seyed Hassan Hosseini is one of the most distinguished specialists in international and domestic project finance. His career began in collaboration with leading European institutional banks and today he sits at the apex of a vast network of private investors, sovereign wealth funds and international credit institutions.</span>
+      <span data-zh>赛义德·哈桑·侯赛尼是国际与国内项目融资领域最杰出的专家之一。他的职业生涯始于与欧洲主要机构银行的合作，如今已处于庞大网络的顶端，汇聚私人投资者、主权财富基金和国际信贷机构。</span>
+    </p>
+    <p class="body-text">
+      <span data-fa>او دارای مدارک تحصیلی از دانشگاه‌های معتبر اروپا در حوزه مالی و اقتصاد است و تخصص عمیقی در ساختاردهی معاملات پیچیده در بازارهای نوظهور دارد. تجربه او در پروژه‌های نفتی، گازی و توسعه مسکن، او را به مرجعی شناخته‌شده در سطح بین‌المللی تبدیل کرده است.</span>
+      <span data-en>He holds advanced degrees from leading European universities in finance and economics, with deep specialisation in structuring complex transactions in emerging markets. His extensive track record in oil, gas and real estate development has made him a globally recognised authority.</span>
+      <span data-zh>他持有欧洲顶尖大学金融与经济学高级学位，专注于在新兴市场构建复杂交易结构。在石油、天然气和房地产开发领域的丰富经验，使他成为国际公认的权威。</span>
+    </p>
+    <a href="#contact" class="btn-primary" style="align-self:flex-start;margin-top:1rem">
+      <span data-fa>درخواست جلسه</span>
+      <span data-en>Request a Meeting</span>
+      <span data-zh>预约会议</span>
+    </a>
+  </div>
+</section>
+
+<!-- EXPERTISE -->
+<section id="expertise" class="expertise">
+  <div class="expertise-inner">
+    <div class="expertise-header fi">
+      <div>
+        <p class="section-label">
+          <span data-fa>حوزه‌های تخصصی</span>
+          <span data-en>Areas of Expertise</span>
+          <span data-zh>专业领域</span>
+        </p>
+        <h2>
+          <span data-fa>راه‌حل‌هایی برای<br/>معاملات پیچیده</span>
+          <span data-en>Solutions for<br/>Complex Transactions</span>
+          <span data-zh>复杂交易的<br/>结构化解决方案</span>
+        </h2>
+      </div>
+      <p style="font-size:.85rem;line-height:1.85;color:var(--smoke);font-weight:300;align-self:end">
+        <span data-fa>هر معامله‌ای ساختار منحصر به فرد خود را می‌طلبد. سید حسن حسینی با درک عمیق از بازارهای مختلف، بهترین ابزارهای مالی را برای هر پروژه انتخاب می‌کند.</span>
+        <span data-en>Every deal demands its own structure. Seyed Hassan Hosseini's deep market understanding enables him to select the optimal financial instruments for each project.</span>
+        <span data-zh>每笔交易都需要独特的结构。凭借对各市场的深刻理解，侯赛因能够为每个项目选择最优金融工具。</span>
+      </p>
+    </div>
+    <div class="cards-grid">
+      <div class="exp-card fi">
+        <div class="card-icon">🛢</div>
+        <h3 data-fa>تأمین مالی نفت و گاز</h3>
+        <h3 data-en>Oil & Gas Finance</h3>
+        <h3 data-zh>油气融资</h3>
+        <p data-fa>ساختاردهی وام‌های پروژه بدون حق رجوع، تأمین مالی پیش‌فروش، و اعتبارنامه‌های صادراتی برای پروژه‌های استخراج، پالایش و انتقال نفت و گاز در ایران و منطقه.</p>
+        <p data-en>Structuring non-recourse project loans, pre-export financing and export credit facilities for upstream, midstream and downstream oil and gas projects across the region and internationally.</p>
+        <p data-zh>为区域及国际上下游石油天然气项目构建无追索权项目贷款、出口前融资及出口信贷工具。</p>
+      </div>
+      <div class="exp-card fi">
+        <div class="card-icon">🏛</div>
+        <h3 data-fa>تأمین مالی مسکن و ساخت</h3>
+        <h3 data-en>Real Estate & Construction Finance</h3>
+        <h3 data-zh>房地产与建筑融资</h3>
+        <p data-fa>ترتیب‌دهی تسهیلات ساخت، وام‌های بلندمدت دارایی درآمدزا، و مشارکت سرمایه‌گذاران خارجی در پروژه‌های مسکونی و تجاری بزرگ‌مقیاس.</p>
+        <p data-en>Arranging construction facilities, long-term income-producing asset loans and foreign investor participation in large-scale residential and commercial real estate developments.</p>
+        <p data-zh>为大型住宅及商业地产开发项目安排建设设施、长期收益性资产贷款及外国投资者参与。</p>
+      </div>
+      <div class="exp-card fi">
+        <div class="card-icon">🌐</div>
+        <h3 data-fa>تأمین مالی تجارت بین‌الملل</h3>
+        <h3 data-en>Trade Finance</h3>
+        <h3 data-zh>国际贸易融资</h3>
+        <p data-fa>اعتبارنامه اسنادی، SBLC، تأمین مالی زنجیره تأمین و معاملات کالایی با بانک‌های اروپایی، آسیایی و خلیج فارس.</p>
+        <p data-en>Documentary letters of credit, SBLCs, supply chain finance and commodity transactions with European, Asian and Gulf banking partners.</p>
+        <p data-zh>与欧洲、亚洲及海湾银行合作提供信用证、备用信用证、供应链金融和大宗商品交易。</p>
+      </div>
+      <div class="exp-card fi">
+        <div class="card-icon">⚡</div>
+        <h3 data-fa>زیرساخت و انرژی</h3>
+        <h3 data-en>Infrastructure & Energy</h3>
+        <h3 data-zh>基础设施与能源</h3>
+        <p data-fa>تأمین مالی پروژه‌های نیروگاهی، پتروشیمی، بنادر و جاده‌ها با استفاده از ابزارهای ECA، PPP و اوراق قرضه زیرساختی.</p>
+        <p data-en>Financing power generation, petrochemical, port and road projects using ECA instruments, PPP structures and infrastructure bonds.</p>
+        <p data-zh>利用出口信贷机构工具、PPP结构和基础设施债券为发电、石化、港口和公路项目融资。</p>
+      </div>
+      <div class="exp-card fi">
+        <div class="card-icon">🏦</div>
+        <h3 data-fa>جذب سرمایه خصوصی</h3>
+        <h3 data-en>Private Capital Raising</h3>
+        <h3 data-zh>私募资本募集</h3>
+        <p data-fa>دسترسی به صندوق‌های ثروت ملی، سرمایه‌گذاران نهادی و شبکه سرمایه‌گذاری خصوصی آسیا، اروپا و خاورمیانه.</p>
+        <p data-en>Access to sovereign wealth funds, institutional investors and private investment networks across Asia, Europe and the Middle East.</p>
+        <p data-zh>接触主权财富基金、机构投资者及亚洲、欧洲和中东的私人投资网络。</p>
+      </div>
+      <div class="exp-card fi">
+        <div class="card-icon">📋</div>
+        <h3 data-fa>ساختاردهی و مشاوره</h3>
+        <h3 data-en>Structuring & Advisory</h3>
+        <h3 data-zh>结构设计与顾问</h3>
+        <p data-fa>مشاوره تخصصی در ارزیابی ریسک، مدل‌سازی مالی، بسته‌بندی آماده برای وام‌دهنده و مذاکره با نهادهای اعتباری بین‌المللی.</p>
+        <p data-en>Specialist advice on risk assessment, financial modelling, lender-ready packaging and negotiation with international credit institutions.</p>
+        <p data-zh>在风险评估、财务建模、贷款方就绪材料包装及国际信贷机构谈判方面提供专业咨询。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTORS -->
+<section id="sectors" class="sectors">
+  <div class="sector-img">
+    <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=800&q=80&fit=crop" alt="Oil and Energy"/>
+    <div class="sector-img-overlay">
+      <div class="sector-title" data-fa>نفت، گاز<br/>و انرژی</div>
+      <div class="sector-title" data-en>Oil, Gas<br/>& Energy</div>
+      <div class="sector-title" data-zh>石油、天然气<br/>与能源</div>
+      <p class="sector-sub" data-fa>از استخراج تا پالایش — ساختار مالی کامل</p>
+      <p class="sector-sub" data-en>From upstream to refining — full financial structuring</p>
+      <p class="sector-sub" data-zh>从上游到炼化——完整金融结构</p>
+    </div>
+  </div>
+  <div class="sectors-content fi">
+    <p class="section-label" style="color:rgba(255,255,255,.4)">
+      <span data-fa>بخش‌های کلیدی</span>
+      <span data-en>Key Sectors</span>
+      <span data-zh>重点行业</span>
+    </p>
+    <h2 style="color:var(--white)">
+      <span data-fa>تخصص عمیق در<br/>صنایع کلیدی</span>
+      <span data-en>Deep Expertise in<br/>Key Industries</span>
+      <span data-zh>深耕<br/>关键行业</span>
+    </h2>
+    <ul class="sector-list">
+      <li>
+        <span class="s-mark">◆</span>
+        <div>
+          <div class="s-title" data-fa>صنعت نفت و گاز</div>
+          <div class="s-title" data-en>Oil & Gas Industry</div>
+          <div class="s-title" data-zh>石油天然气行业</div>
+          <div class="s-desc" data-fa>پروژه‌های بالادستی، میان‌دستی، پتروشیمی و پالایشگاه با تأمین مالی بین‌الملل</div>
+          <div class="s-desc" data-en>Upstream, midstream, petrochemical and refinery projects with international financing</div>
+          <div class="s-desc" data-zh>上游、中游、石化及炼油项目，配套国际融资</div>
+        </div>
+      </li>
+      <li>
+        <span class="s-mark">◆</span>
+        <div>
+          <div class="s-title" data-fa>توسعه مسکن و ساخت‌وساز</div>
+          <div class="s-title" data-en>Real Estate Development</div>
+          <div class="s-title" data-zh>房地产开发</div>
+          <div class="s-desc" data-fa>مجتمع‌های مسکونی، تجاری و هتل‌های بزرگ با سرمایه داخلی و خارجی</div>
+          <div class="s-desc" data-en>Residential complexes, commercial towers and hospitality projects with domestic and foreign capital</div>
+          <div class="s-desc" data-zh>住宅综合体、商业大厦及酒店项目，融合内外资</div>
+        </div>
+      </li>
+      <li>
+        <span class="s-mark">◆</span>
+        <div>
+          <div class="s-title" data-fa>زیرساخت‌های عمومی</div>
+          <div class="s-title" data-en>Public Infrastructure</div>
+          <div class="s-title" data-zh>公共基础设施</div>
+          <div class="s-desc" data-fa>جاده، بندر، نیروگاه و شبکه‌های آبی با مدل PPP و اوراق</div>
+          <div class="s-desc" data-en>Roads, ports, power plants and water networks via PPP models and bonds</div>
+          <div class="s-desc" data-zh>通过PPP模式和债券融资建设公路、港口、电站和水网</div>
+        </div>
+      </li>
+      <li>
+        <span class="s-mark">◆</span>
+        <div>
+          <div class="s-title" data-fa>تجارت بین‌الملل و کالا</div>
+          <div class="s-title" data-en>International Trade & Commodities</div>
+          <div class="s-title" data-zh>国际贸易与大宗商品</div>
+          <div class="s-desc" data-fa>تأمین مالی صادرات، واردات و معاملات کالایی در مقیاس بزرگ</div>
+          <div class="s-desc" data-en>Export, import and large-scale commodity transaction financing</div>
+          <div class="s-desc" data-zh>大规模出口、进口及大宗商品交易融资</div>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" class="process">
+  <div class="process-inner fi">
+    <p class="section-label">
+      <span data-fa>فرآیند همکاری</span>
+      <span data-en>How We Work</span>
+      <span data-zh>合作流程</span>
+    </p>
+    <h2>
+      <span data-fa>از ایده تا تأمین مالی</span>
+      <span data-en>From Concept to Closing</span>
+      <span data-zh>从概念到交割</span>
+    </h2>
+    <div class="process-steps">
+      <div class="p-step">
+        <div class="p-num">I</div>
+        <h4 data-fa>ارسال پرونده</h4>
+        <h4 data-en>Submit the Deal</h4>
+        <h4 data-zh>提交项目</h4>
+        <p data-fa>جزئیات پروژه، نیاز مالی و آنچه در اختیار دارید را به اشتراک بگذارید.</p>
+        <p data-en>Share project details, financing need and current status. We respond within one business day.</p>
+        <p data-zh>提交项目详情、融资需求及现状，一个工作日内回复。</p>
+      </div>
+      <div class="p-step">
+        <div class="p-num">II</div>
+        <h4 data-fa>بررسی و ساختاردهی</h4>
+        <h4 data-en>Review & Structure</h4>
+        <h4 data-zh>审查与结构设计</h4>
+        <p data-fa>تیم ما معامله را ارزیابی کرده و بهترین ساختار مالی را طراحی می‌کند.</p>
+        <p data-en>Our team evaluates the deal and engineers the optimal financial structure for your specific context.</p>
+        <p data-zh>我们的团队评估交易，为您的具体情况设计最优金融结构。</p>
+      </div>
+      <div class="p-step">
+        <div class="p-num">III</div>
+        <h4 data-fa>ارتباط با سرمایه</h4>
+        <h4 data-en>Connect to Capital</h4>
+        <h4 data-zh>对接资本</h4>
+        <p data-fa>پروژه به شبکه وام‌دهندگان و سرمایه‌گذاران بین‌المللی واجد شرایط معرفی می‌شود.</p>
+        <p data-en>The project is introduced to qualified international lenders and investors matched by sector and size.</p>
+        <p data-zh>将项目引介给按行业和规模匹配的合格国际贷款方和投资者。</p>
+      </div>
+      <div class="p-step">
+        <div class="p-num">IV</div>
+        <h4 data-fa>بستن قرارداد</h4>
+        <h4 data-en>Close the Deal</h4>
+        <h4 data-zh>交割成交</h4>
+        <p data-fa>از اولین شرایط پیشنهادی تا امضای قرارداد، در کنار شما هستیم.</p>
+        <p data-en>We manage the process from first term sheet through to signing, protecting your interests throughout.</p>
+        <p data-zh>从首份条款清单到签署合同，全程守护您的利益。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<div class="testimonial fi">
+  <div class="quote-mark">"</div>
+  <p class="quote-text" data-fa>سید حسن حسینی معامله‌ای را که دیگران آن را غیرممکن می‌دانستند در کمتر از شش ماه به بسته شدن رساند. دانش او از بازارهای بین‌المللی و شبکه ارتباطی‌اش بی‌نظیر است.</p>
+  <p class="quote-text" data-en>Seyed Hassan Hosseini closed a transaction that others deemed impossible in under six months. His knowledge of international markets and his network are simply unparalleled.</p>
+  <p class="quote-text" data-zh>赛义德·哈桑·侯赛尼在不到六个月内完成了其他人认为不可能的交易。他对国际市场的了解和人脉关系无与伦比。</p>
+  <p class="quote-attr">
+    <span data-fa>— مدیرعامل، گروه سرمایه‌گذاری <span style="color:var(--gold)">پارسیان</span></span>
+    <span data-en>— CEO, <span style="color:var(--gold)">Parsian</span> Investment Group</span>
+    <span data-zh>— 首席执行官，<span style="color:var(--gold)">帕尔西安</span>投资集团</span>
+  </p>
+</div>
+
+<!-- CTA -->
+<section id="contact" class="cta-section">
+  <p class="section-label" style="color:rgba(255,255,255,.35);text-align:center">
+    <span data-fa>شروع همکاری</span>
+    <span data-en>Begin the Conversation</span>
+    <span data-zh>开启合作</span>
+  </p>
+  <h2 style="text-align:center">
+    <span data-fa>آماده‌اید پروژه‌تان را<br/><em>به واقعیت تبدیل کنید؟</em></span>
+    <span data-en>Ready to Turn Your<br/><em>Project into Reality?</em></span>
+    <span data-zh>准备好将您的<br/><em>项目变为现实了吗？</em></span>
+  </h2>
+  <p class="cta-sub" data-fa>برای مشاوره اولیه با سید حسن حسینی در تماس باشید. ظرف یک روز کاری پاسخ می‌دهیم و مسیر همکاری را روشن می‌کنیم.</p>
+  <p class="cta-sub" data-en>Reach out to Seyed Hassan Hosseini for an initial consultation. We respond within one business day and will outline a clear path forward.</p>
+  <p class="cta-sub" data-zh>联系赛义德·哈桑·侯赛尼进行初步咨询。我们将在一个工作日内回复，并制定明确的合作路线图。</p>
+  <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+    <a href="mailto:contact@seyedhossein.com" class="btn-primary">
+      <span data-fa>ارسال ایمیل</span>
+      <span data-en>Send an Email</span>
+      <span data-zh>发送邮件</span>
+    </a>
+    <a href="tel:+98" class="btn-ghost" style="border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.6)">
+      <span data-fa>تماس تلفنی</span>
+      <span data-en>Schedule a Call</span>
+      <span data-zh>预约通话</span>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <p class="logo-mark" style="font-family:'IRANSans',sans-serif;font-size:1.2rem;font-weight:700;color:#fff">SH<span style="color:var(--gold)">.</span></p>
+    <p style="margin-top:.4rem;font-size:.68rem;letter-spacing:.08em;color:rgba(255,255,255,.25)">
+      <span data-fa>مشاوره مالی بین‌المللی · سید حسن حسینی</span>
+      <span data-en>International Finance Advisory · Seyed Hassan Hosseini</span>
+      <span data-zh>国际金融顾问 · 赛义德·哈桑·侯赛尼</span>
+    </p>
+  </div>
+  <nav class="footer-links">
+    <a href="#about" data-fa>درباره</a><a href="#about" data-en>About</a><a href="#about" data-zh>关于</a>
+    <a href="#expertise" data-fa>تخصص</a><a href="#expertise" data-en>Expertise</a><a href="#expertise" data-zh>专长</a>
+    <a href="#sectors" data-fa>بخش‌ها</a><a href="#sectors" data-en>Sectors</a><a href="#sectors" data-zh>行业</a>
+    <a href="#contact" data-fa>تماس</a><a href="#contact" data-en>Contact</a><a href="#contact" data-zh>联系</a>
+  </nav>
+  <p>© 2025 Seyed Hassan Hosseini. All rights reserved.</p>
+</footer>
+
+<script>
+function setLang(lang){
+  document.body.className=lang;
+  document.documentElement.lang=lang;
+  document.documentElement.dir=(lang==='fa')?'rtl':'ltr';
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.lang-btn').forEach(b=>{
+    if(b.textContent.trim()==={fa:'فارسی',en:'English',zh:'中文'}[lang]) b.classList.add('active');
+  });
+}
+function toggleMenu(){
+  document.getElementById('navLinks').classList.toggle('open');
+}
+document.querySelectorAll('.nav-links a').forEach(a=>{
+  a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open'));
+});
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');obs.unobserve(e.target)}});
+},{threshold:.1});
+document.querySelectorAll('.fi').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
